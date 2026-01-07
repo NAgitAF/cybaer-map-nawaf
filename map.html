@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9e22283ef0ac3de8afaad2098a37f78a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.1.2/dist/leaflet-ant-path.min.js"></script>
+</head>
+<body>
+    
+    
+<div style="
+position: fixed;
+top: 10px;
+left: 10px;
+width: 340px;
+background: rgba(0,0,0,0.85);
+color: #00ffcc;
+padding: 14px;
+border-radius: 14px;
+font-family: monospace;
+z-index: 9999;
+box-shadow: 0 0 20px #00ffcc;
+">
+<h2>⚡ NAWAF | LIVE CYBER ATTACK MAP</h2>
+STATUS: <span style="color:lime;">LIVE</span><br>
+ATTACKS: <span style="color:red;">268</span><br>
+UPDATED: 18:14:27
+<hr style="border:1px solid #00ffcc;">
+MODE: MONITORING<br>
+ENGINE: PYTHON + FOLIUM
+</div>
+    
+<audio autoplay>
+<source src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" type="audio/mpeg">
+</audio>
+    
+<script>
+setTimeout(function(){
+    location.reload();
+}, 5000);
+</script>
+    
+            <div class="folium-map" id="map_9e22283ef0ac3de8afaad2098a37f78a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9e22283ef0ac3de8afaad2098a37f78a = L.map(
+                "map_9e22283ef0ac3de8afaad2098a37f78a",
+                {
+                    center: [20.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_5b0f7e067da81c255b5772a1988a40cc = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5b0f7e067da81c255b5772a1988a40cc.addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var marker_222489af25a6af6c09e7f35c7a715372 = L.marker(
+                [24.7136, 46.6753],
+                {
+}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var icon_e12b3a53fcfde0270bf0e098bbcd0819 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fad54fc5b706eaae9216c26748254b7d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d2b506d7b05355f7a94c3db2e9117ea8 = $(`<div id="html_d2b506d7b05355f7a94c3db2e9117ea8" style="width: 100.0%; height: 100.0%;">🎯 MAIN TARGET</div>`)[0];
+                popup_fad54fc5b706eaae9216c26748254b7d.setContent(html_d2b506d7b05355f7a94c3db2e9117ea8);
+            
+        
+
+        marker_222489af25a6af6c09e7f35c7a715372.bindPopup(popup_fad54fc5b706eaae9216c26748254b7d)
+        ;
+
+        
+    
+    
+                marker_222489af25a6af6c09e7f35c7a715372.setIcon(icon_e12b3a53fcfde0270bf0e098bbcd0819);
+            
+    
+            var circle_marker_8c35c57f306a267cfe421f857147401f = L.circleMarker(
+                [38.9072, -77.0369],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_ac1a71623e975a0fda80a818ffeb73ee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ea0bba9fbbdb82bff5ca1ea6b4fe14f9 = $(`<div id="html_ea0bba9fbbdb82bff5ca1ea6b4fe14f9" style="width: 100.0%; height: 100.0%;">         🌍 USA<br>         💣 Malware C2<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_ac1a71623e975a0fda80a818ffeb73ee.setContent(html_ea0bba9fbbdb82bff5ca1ea6b4fe14f9);
+            
+        
+
+        circle_marker_8c35c57f306a267cfe421f857147401f.bindPopup(popup_ac1a71623e975a0fda80a818ffeb73ee)
+        ;
+
+        
+    
+    
+            ant_path_7be943b5888c8ed8dbeaf6784544c813 = L.polyline.antPath(
+              [[38.9072, -77.0369], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "purple",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "purple",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 933,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_7202408532e9a671e482035c9ba02941 = L.circleMarker(
+                [55.7558, 37.6173],
+                {"bubblingMouseEvents": true, "color": "cyan", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "cyan", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_2effff6fc463c566ff85e28498ff18a7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_99a9dddf2764f0804e45f2265e665ca8 = $(`<div id="html_99a9dddf2764f0804e45f2265e665ca8" style="width: 100.0%; height: 100.0%;">         🌍 Russia<br>         💣 SQL Injection<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_2effff6fc463c566ff85e28498ff18a7.setContent(html_99a9dddf2764f0804e45f2265e665ca8);
+            
+        
+
+        circle_marker_7202408532e9a671e482035c9ba02941.bindPopup(popup_2effff6fc463c566ff85e28498ff18a7)
+        ;
+
+        
+    
+    
+            ant_path_a293ffed862cb9278574e70c02323700 = L.polyline.antPath(
+              [[55.7558, 37.6173], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "cyan",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "cyan",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 950,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_ba11b44d7fd57f6b2886851329f27861 = L.circleMarker(
+                [38.9072, -77.0369],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_a1390d140c056eaeac3915e357ab8aca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e678212c5679c0256b6f07916e19fc1d = $(`<div id="html_e678212c5679c0256b6f07916e19fc1d" style="width: 100.0%; height: 100.0%;">         🌍 USA<br>         💣 DDoS Flood<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_a1390d140c056eaeac3915e357ab8aca.setContent(html_e678212c5679c0256b6f07916e19fc1d);
+            
+        
+
+        circle_marker_ba11b44d7fd57f6b2886851329f27861.bindPopup(popup_a1390d140c056eaeac3915e357ab8aca)
+        ;
+
+        
+    
+    
+            ant_path_a61b10f01d6787f8f46e2bb581c458b2 = L.polyline.antPath(
+              [[38.9072, -77.0369], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1072,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_0be84e842cfd37d9593a4d428ba823e6 = L.circleMarker(
+                [39.9042, 116.4074],
+                {"bubblingMouseEvents": true, "color": "lime", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "lime", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_09e1f9d93ee7c37a9126d38abbd51e2e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4fa12f7fc0658a823df445d11b7d9c0c = $(`<div id="html_4fa12f7fc0658a823df445d11b7d9c0c" style="width: 100.0%; height: 100.0%;">         🌍 China<br>         💣 Ransomware Beacon<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_09e1f9d93ee7c37a9126d38abbd51e2e.setContent(html_4fa12f7fc0658a823df445d11b7d9c0c);
+            
+        
+
+        circle_marker_0be84e842cfd37d9593a4d428ba823e6.bindPopup(popup_09e1f9d93ee7c37a9126d38abbd51e2e)
+        ;
+
+        
+    
+    
+            ant_path_ad1345185f7f6455c27a258183acb1b3 = L.polyline.antPath(
+              [[39.9042, 116.4074], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "lime",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "lime",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1176,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_ce8235398a8888297f170f5ca528a6b3 = L.circleMarker(
+                [52.52, 13.405],
+                {"bubblingMouseEvents": true, "color": "cyan", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "cyan", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_39334b2de29dc43fdfa7c8f50aea0867 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ecd2f5d43a3c2f23169e3c0be73a029d = $(`<div id="html_ecd2f5d43a3c2f23169e3c0be73a029d" style="width: 100.0%; height: 100.0%;">         🌍 Germany<br>         💣 SQL Injection<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_39334b2de29dc43fdfa7c8f50aea0867.setContent(html_ecd2f5d43a3c2f23169e3c0be73a029d);
+            
+        
+
+        circle_marker_ce8235398a8888297f170f5ca528a6b3.bindPopup(popup_39334b2de29dc43fdfa7c8f50aea0867)
+        ;
+
+        
+    
+    
+            ant_path_32594b3727a45ed528f94699fa0dd08c = L.polyline.antPath(
+              [[52.52, 13.405], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "cyan",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "cyan",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 799,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_401ca49dbc2a4b4560f39ce8b816eaa8 = L.circleMarker(
+                [48.8566, 2.3522],
+                {"bubblingMouseEvents": true, "color": "cyan", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "cyan", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_ba7fdce2a701309caa8f97a578043dcb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4df5e42bfc9028929f3b2788c998ed73 = $(`<div id="html_4df5e42bfc9028929f3b2788c998ed73" style="width: 100.0%; height: 100.0%;">         🌍 France<br>         💣 SQL Injection<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_ba7fdce2a701309caa8f97a578043dcb.setContent(html_4df5e42bfc9028929f3b2788c998ed73);
+            
+        
+
+        circle_marker_401ca49dbc2a4b4560f39ce8b816eaa8.bindPopup(popup_ba7fdce2a701309caa8f97a578043dcb)
+        ;
+
+        
+    
+    
+            ant_path_ff3360f1aa41ac10d6e15c46ddb8114e = L.polyline.antPath(
+              [[48.8566, 2.3522], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "cyan",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "cyan",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 775,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_f7e3bb3acb37aaf61cfb6dbeea6a4976 = L.circleMarker(
+                [35.6892, 51.389],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_d74177cc59b5c924415a5b4313e9b556 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e5a79f07a13703f07e58cbba74d885db = $(`<div id="html_e5a79f07a13703f07e58cbba74d885db" style="width: 100.0%; height: 100.0%;">         🌍 Iran<br>         💣 DDoS Flood<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_d74177cc59b5c924415a5b4313e9b556.setContent(html_e5a79f07a13703f07e58cbba74d885db);
+            
+        
+
+        circle_marker_f7e3bb3acb37aaf61cfb6dbeea6a4976.bindPopup(popup_d74177cc59b5c924415a5b4313e9b556)
+        ;
+
+        
+    
+    
+            ant_path_419e8f5d92749ec39fc6a99c8f23a2d5 = L.polyline.antPath(
+              [[35.6892, 51.389], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 724,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_af265005b00a48698a5fe0bb045fba7b = L.circleMarker(
+                [38.9072, -77.0369],
+                {"bubblingMouseEvents": true, "color": "lime", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "lime", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_874446fdc2f390754cba6ed8d7903239 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_effb9654b239b53e692122fe2ab621eb = $(`<div id="html_effb9654b239b53e692122fe2ab621eb" style="width: 100.0%; height: 100.0%;">         🌍 USA<br>         💣 Ransomware Beacon<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_874446fdc2f390754cba6ed8d7903239.setContent(html_effb9654b239b53e692122fe2ab621eb);
+            
+        
+
+        circle_marker_af265005b00a48698a5fe0bb045fba7b.bindPopup(popup_874446fdc2f390754cba6ed8d7903239)
+        ;
+
+        
+    
+    
+            ant_path_df0e0f989761ee19c01a447fcf7c9b1f = L.polyline.antPath(
+              [[38.9072, -77.0369], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "lime",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "lime",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 795,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_1e1b0aebc7c5a1509101882376dca562 = L.circleMarker(
+                [35.6892, 51.389],
+                {"bubblingMouseEvents": true, "color": "lime", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "lime", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_8bc0c00878faa3abbdcbd9f7b4cef6a8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a491dc5a71b717944933219362b01cff = $(`<div id="html_a491dc5a71b717944933219362b01cff" style="width: 100.0%; height: 100.0%;">         🌍 Iran<br>         💣 Ransomware Beacon<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_8bc0c00878faa3abbdcbd9f7b4cef6a8.setContent(html_a491dc5a71b717944933219362b01cff);
+            
+        
+
+        circle_marker_1e1b0aebc7c5a1509101882376dca562.bindPopup(popup_8bc0c00878faa3abbdcbd9f7b4cef6a8)
+        ;
+
+        
+    
+    
+            ant_path_d21e18edda5568a2824db5fe664ee1d5 = L.polyline.antPath(
+              [[35.6892, 51.389], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "lime",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "lime",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 625,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_844840ab798a5de5ea400dbbb5f0939c = L.circleMarker(
+                [28.6139, 77.209],
+                {"bubblingMouseEvents": true, "color": "cyan", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "cyan", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_a7a0baa63a76b35041762435e46d44eb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b7fa6b2b0b9844e18cebf35fc68192b = $(`<div id="html_5b7fa6b2b0b9844e18cebf35fc68192b" style="width: 100.0%; height: 100.0%;">         🌍 India<br>         💣 SQL Injection<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_a7a0baa63a76b35041762435e46d44eb.setContent(html_5b7fa6b2b0b9844e18cebf35fc68192b);
+            
+        
+
+        circle_marker_844840ab798a5de5ea400dbbb5f0939c.bindPopup(popup_a7a0baa63a76b35041762435e46d44eb)
+        ;
+
+        
+    
+    
+            ant_path_912bdce44bdbcfd456eaa41df74b7bde = L.polyline.antPath(
+              [[28.6139, 77.209], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "cyan",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "cyan",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 722,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_ba8087ba470da18493daacd4503b9e45 = L.circleMarker(
+                [28.6139, 77.209],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_9d36e5f2b173ac4c9d0f436b476c7529 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_77f6ad57b0be916c9854b0ddbe52710c = $(`<div id="html_77f6ad57b0be916c9854b0ddbe52710c" style="width: 100.0%; height: 100.0%;">         🌍 India<br>         💣 Brute Force<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_9d36e5f2b173ac4c9d0f436b476c7529.setContent(html_77f6ad57b0be916c9854b0ddbe52710c);
+            
+        
+
+        circle_marker_ba8087ba470da18493daacd4503b9e45.bindPopup(popup_9d36e5f2b173ac4c9d0f436b476c7529)
+        ;
+
+        
+    
+    
+            ant_path_013d8c9a13e25f8eb075d3541f42a14c = L.polyline.antPath(
+              [[28.6139, 77.209], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "orange",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "orange",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1035,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_e365eaf3f021aa6cc74701a7f2cbb67b = L.circleMarker(
+                [35.6892, 51.389],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_b9584937104dd4d1095bbfe95d3bb7cf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d20fbbcca8e074e1849232253a3d4f56 = $(`<div id="html_d20fbbcca8e074e1849232253a3d4f56" style="width: 100.0%; height: 100.0%;">         🌍 Iran<br>         💣 Brute Force<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_b9584937104dd4d1095bbfe95d3bb7cf.setContent(html_d20fbbcca8e074e1849232253a3d4f56);
+            
+        
+
+        circle_marker_e365eaf3f021aa6cc74701a7f2cbb67b.bindPopup(popup_b9584937104dd4d1095bbfe95d3bb7cf)
+        ;
+
+        
+    
+    
+            ant_path_9bda3e11170d4ff01539dda36de0f5c6 = L.polyline.antPath(
+              [[35.6892, 51.389], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "orange",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "orange",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 896,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_4ab555526244b2325a7c5a92c8b48969 = L.circleMarker(
+                [39.9042, 116.4074],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_245595b77f3036fa1f859213910ffff7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fd0ba720810ef38893f7955df5df0574 = $(`<div id="html_fd0ba720810ef38893f7955df5df0574" style="width: 100.0%; height: 100.0%;">         🌍 China<br>         💣 Malware C2<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_245595b77f3036fa1f859213910ffff7.setContent(html_fd0ba720810ef38893f7955df5df0574);
+            
+        
+
+        circle_marker_4ab555526244b2325a7c5a92c8b48969.bindPopup(popup_245595b77f3036fa1f859213910ffff7)
+        ;
+
+        
+    
+    
+            ant_path_9dabece86b0fd27e905513b2526aa8f1 = L.polyline.antPath(
+              [[39.9042, 116.4074], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "purple",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "purple",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 780,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_fc23400c6f23bb24a73cfd5c6012d519 = L.circleMarker(
+                [38.9072, -77.0369],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "yellow", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_367b67ff9542d0c92b8b450055f196ef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_90adc24ce8b66b9f2d9286385b5ea2b0 = $(`<div id="html_90adc24ce8b66b9f2d9286385b5ea2b0" style="width: 100.0%; height: 100.0%;">         🌍 USA<br>         💣 Port Scanning<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_367b67ff9542d0c92b8b450055f196ef.setContent(html_90adc24ce8b66b9f2d9286385b5ea2b0);
+            
+        
+
+        circle_marker_fc23400c6f23bb24a73cfd5c6012d519.bindPopup(popup_367b67ff9542d0c92b8b450055f196ef)
+        ;
+
+        
+    
+    
+            ant_path_57a55dd0fca85743933931b42b727c26 = L.polyline.antPath(
+              [[38.9072, -77.0369], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "yellow",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "yellow",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 669,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_fa7edec5db40e1f9a7a3f221d5c31be7 = L.circleMarker(
+                [39.9042, 116.4074],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "yellow", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_020b6fba1a8b8db66af537704d23f2a6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c8c12597a0d0a4feaee594a8cba572c5 = $(`<div id="html_c8c12597a0d0a4feaee594a8cba572c5" style="width: 100.0%; height: 100.0%;">         🌍 China<br>         💣 Port Scanning<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_020b6fba1a8b8db66af537704d23f2a6.setContent(html_c8c12597a0d0a4feaee594a8cba572c5);
+            
+        
+
+        circle_marker_fa7edec5db40e1f9a7a3f221d5c31be7.bindPopup(popup_020b6fba1a8b8db66af537704d23f2a6)
+        ;
+
+        
+    
+    
+            ant_path_449532b10809a28eec6ad7deb731ffea = L.polyline.antPath(
+              [[39.9042, 116.4074], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "yellow",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "yellow",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 929,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_4778ae172b9d8e72bfef6630da01fafe = L.circleMarker(
+                [52.52, 13.405],
+                {"bubblingMouseEvents": true, "color": "lime", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "lime", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_04ae2933e9c6ad3d9afc281ffee2d30c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c3012ffb0572770f14b3f4f4743f1b62 = $(`<div id="html_c3012ffb0572770f14b3f4f4743f1b62" style="width: 100.0%; height: 100.0%;">         🌍 Germany<br>         💣 Ransomware Beacon<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_04ae2933e9c6ad3d9afc281ffee2d30c.setContent(html_c3012ffb0572770f14b3f4f4743f1b62);
+            
+        
+
+        circle_marker_4778ae172b9d8e72bfef6630da01fafe.bindPopup(popup_04ae2933e9c6ad3d9afc281ffee2d30c)
+        ;
+
+        
+    
+    
+            ant_path_b0aab9023b2a2b6837ac25d0e053100e = L.polyline.antPath(
+              [[52.52, 13.405], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "lime",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "lime",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1026,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_60a24a795f4c516678c39ff2f8c42191 = L.circleMarker(
+                [55.7558, 37.6173],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_b4d624c322318dbe1f18652408d3c2ce = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_27fef1d1ba69456d629a34c79e0782b5 = $(`<div id="html_27fef1d1ba69456d629a34c79e0782b5" style="width: 100.0%; height: 100.0%;">         🌍 Russia<br>         💣 Brute Force<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_b4d624c322318dbe1f18652408d3c2ce.setContent(html_27fef1d1ba69456d629a34c79e0782b5);
+            
+        
+
+        circle_marker_60a24a795f4c516678c39ff2f8c42191.bindPopup(popup_b4d624c322318dbe1f18652408d3c2ce)
+        ;
+
+        
+    
+    
+            ant_path_2db456468eb6f6f89293f9e826ce211b = L.polyline.antPath(
+              [[55.7558, 37.6173], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "orange",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "orange",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 884,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_d027437cd4aa8e94b75ab903606171f4 = L.circleMarker(
+                [55.7558, 37.6173],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_7778d56b95f9f89ea74237d7d060a813 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2f99ed6677864a20c40633ece5b0159d = $(`<div id="html_2f99ed6677864a20c40633ece5b0159d" style="width: 100.0%; height: 100.0%;">         🌍 Russia<br>         💣 DDoS Flood<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_7778d56b95f9f89ea74237d7d060a813.setContent(html_2f99ed6677864a20c40633ece5b0159d);
+            
+        
+
+        circle_marker_d027437cd4aa8e94b75ab903606171f4.bindPopup(popup_7778d56b95f9f89ea74237d7d060a813)
+        ;
+
+        
+    
+    
+            ant_path_13456f5e93e18e9a37a342de9e96b706 = L.polyline.antPath(
+              [[55.7558, 37.6173], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 892,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_62d817f482ca2f191ac9eeb32b903966 = L.circleMarker(
+                [48.8566, 2.3522],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "yellow", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_3a9d7d8c6bc18ddb1d9f268b0181561e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6a5588c132b4aa3631efa647267a019c = $(`<div id="html_6a5588c132b4aa3631efa647267a019c" style="width: 100.0%; height: 100.0%;">         🌍 France<br>         💣 Port Scanning<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_3a9d7d8c6bc18ddb1d9f268b0181561e.setContent(html_6a5588c132b4aa3631efa647267a019c);
+            
+        
+
+        circle_marker_62d817f482ca2f191ac9eeb32b903966.bindPopup(popup_3a9d7d8c6bc18ddb1d9f268b0181561e)
+        ;
+
+        
+    
+    
+            ant_path_d3ce00e96321a2be7fd9aa4d951948cf = L.polyline.antPath(
+              [[48.8566, 2.3522], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "yellow",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "yellow",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 843,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+            var circle_marker_a6c9ed572a7a1913c7026d60615d6f3e = L.circleMarker(
+                [39.9042, 116.4074],
+                {"bubblingMouseEvents": true, "color": "cyan", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "cyan", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+    
+        var popup_b351d8ff38511d3f2048b89324f0c813 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c8d06978c5cc59a7ce841a208780cfa3 = $(`<div id="html_c8d06978c5cc59a7ce841a208780cfa3" style="width: 100.0%; height: 100.0%;">         🌍 China<br>         💣 SQL Injection<br>         ⏱ 18:14:27         </div>`)[0];
+                popup_b351d8ff38511d3f2048b89324f0c813.setContent(html_c8d06978c5cc59a7ce841a208780cfa3);
+            
+        
+
+        circle_marker_a6c9ed572a7a1913c7026d60615d6f3e.bindPopup(popup_b351d8ff38511d3f2048b89324f0c813)
+        ;
+
+        
+    
+    
+            ant_path_f8cd9c2e06cd968bf19604e3731072bd = L.polyline.antPath(
+              [[39.9042, 116.4074], [24.7136, 46.6753]],
+              {
+  "stroke": true,
+  "color": "cyan",
+  "weight": 3,
+  "opacity": 0.85,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "cyan",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 738,
+  "pulseColor": "#00ffff",
+}
+        ).addTo(map_9e22283ef0ac3de8afaad2098a37f78a);
+        
+</script>
+</html>
